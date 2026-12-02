@@ -72,6 +72,11 @@ footer a{color:var(--mist)}
 .bar .price{font-size:32px}
 .bar .btn{padding:12px 24px;font-size:17px}
 @media(min-width:760px){.bar{display:none}}
+.upibox{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0 16px;max-width:420px}
+.upibox code{flex:1;font-size:17px;color:var(--lamp);word-break:break-all}
+.copy{background:none;border:1px solid var(--line);color:var(--mist);border-radius:99px;padding:6px 16px;font:inherit;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--mist);outline-offset:2px}
+.btn.wa{background:#25d366;color:#04210f;box-shadow:0 10px 30px rgba(37,211,102,.25)}
 </style>
 </head>
 <body>
@@ -102,25 +107,42 @@ footer a{color:var(--mist)}
   <section>
     <h2>Kaise milegi</h2>
     <ol class="steps">
-      <li><strong>1. Payment</strong><span>Kharido dabao aur ₹250 UPI se bhejo.</span></li>
-      <li><strong>2. Email</strong><span>Payment hote hi padhne ka link aapke email par aayega.</span></li>
-      <li><strong>3. Padho</strong><span>Phone ya computer par kabhi bhi padho.</span></li>
+      <li><strong>1. Payment</strong><span>"UPI se kharido" dabao aur ₹250 bhejo.</span></li>
+      <li><strong>2. WhatsApp</strong><span>Payment ka screenshot WhatsApp par bhejo.</span></li>
+      <li><strong>3. Padho</strong><span>Payment check hote hi aapko comic ki file mil jayegi.</span></li>
     </ol>
   </section>
 
-  <footer>Link nahi mila ya koi dikkat hai? <a id="mail" href="#"></a> par likho.</footer>
+  <section id="pay">
+    <h2>Payment kaise karein</h2>
+    <p>"UPI se kharido" dabane par aapka UPI app khulega, jisme ₹250 pehle se bhara hoga. App na khule to is UPI ID par ₹250 bhejo:</p>
+    <div class="upibox"><code id="upiid"></code><button class="copy" id="copy" type="button">Copy</button></div>
+    <p>Payment ke baad screenshot bhejo:</p>
+    <a class="btn wa" id="wa1" href="#" target="_blank" rel="noopener">WhatsApp par screenshot bhejo</a>
+  </section>
+
+  <footer>Koi dikkat ho to <a id="wa2" href="#" target="_blank" rel="noopener">WhatsApp</a> par likho ya email karo: <a href="mailto:comiccosmicofficial@gmail.com">comiccosmicofficial@gmail.com</a></footer>
 </div>
 
 <div class="bar"><div class="price">₹250</div><a class="btn" id="buy2" href="#" target="_blank" rel="noopener">UPI se kharido</a></div>
 
 <script>
 /* ===== YAHAN APNI DETAILS BHARO ===== */
-const PAY_LINK = "https://rzp.io/l/YOUR-LINK";  // Razorpay / Instamojo / Cashfree ka payment link
-const CONTACT = "aapka@email.com";
+const UPI_ID = "9131933234@fam";
+const PRICE = "250.00";
+const WA = "919343396428";
+const upiLink = "upi://pay?pa=" + UPI_ID + "&pn=" + encodeURIComponent("Cosmic Comic") + "&am=" + PRICE + "&cu=INR&tn=" + encodeURIComponent("The Comet First Rain");
+const waLink = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi! Maine The Comet: First Rain ke liye ₹250 pay kiya hai. Ye mera payment screenshot hai.");
 
-document.getElementById("buy1").href = PAY_LINK;
-document.getElementById("buy2").href = PAY_LINK;
-const m = document.getElementById("mail"); m.textContent = CONTACT; m.href = "mailto:" + CONTACT;
+["buy1","buy2"].forEach(id => { const a = document.getElementById(id); a.href = upiLink; a.removeAttribute("target"); a.removeAttribute("rel"); });
+document.getElementById("upiid").textContent = UPI_ID;
+document.getElementById("wa1").href = waLink;
+document.getElementById("wa2").href = waLink;
+document.getElementById("copy").addEventListener("click", e => {
+  const b = e.currentTarget;
+  const done = () => { b.textContent = "Copy ho gaya"; setTimeout(() => b.textContent = "Copy", 1800); };
+  try { navigator.clipboard.writeText(UPI_ID).then(done, done); } catch (err) { done(); }
+});
 
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
 </script>
